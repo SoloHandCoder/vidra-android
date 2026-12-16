@@ -288,6 +288,11 @@ if (isNative) {
       exitPlayerFullscreen();
       return;
     }
+    // long-press menus (episode / poster): back just closes them
+    if ([...document.querySelectorAll(".context-menu, .sidebar-context-menu")].some((m) => m.offsetWidth > 0)) {
+      window.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      return;
+    }
     if (window.__sbSheetBack?.()) return;
     const overlay = hasOpenOverlay();
     if (overlay) {

@@ -143,6 +143,17 @@ export default function DiscoverPage({ apiKey, onSelect, watched, onMarkWatched,
   const [type, setType] = useState("movie");
   const [f, setF] = useState({ genres: [], decade: "", rating: "", length: "", lang: "", sort: "popularity.desc" });
   const [showFilters, setShowFilters] = useState(false);
+  // phone back button: close the filters / leave a collection before leaving Discover
+  useEffect(() => {
+    if (!collection && !showFilters) return;
+    const prev = window.__sbSheetBack;
+    window.__sbSheetBack = () => {
+      if (showFilters) setShowFilters(false);
+      else setCollection(null);
+      return true;
+    };
+    return () => (window.__sbSheetBack = prev);
+  }, [collection, showFilters]);
   const set = (k) => (v) => setF((x) => ({ ...x, [k]: v }));
   const toggleGenre = (g) => setF((x) => ({ ...x, genres: x.genres.includes(g) ? x.genres.filter((y) => y !== g) : [...x.genres, g] }));
   const col = COLLECTIONS.find((c) => c.id === collection);
